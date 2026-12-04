@@ -39,7 +39,7 @@ The full schema and policies, with comments, are in [`supabase/schema.sql`](supa
 
 I also checked that the tests can fail: loosening the candidate read policy or removing the `sent_at` check makes the relevant tests fail.
 
-**Live:** `npm run test:live` repeats the key checks against a real Supabase project through the public API with the anon key, the way someone bypassing the UI would.
+**Live:** `npm run test:live` repeats the key checks against a real Supabase project through the public API with the anon key, the way someone bypassing the UI would. All 8 live checks pass against the hosted project.
 
 **In the app:** each view has a "Try to break it" panel that sends requests the UI would never make (read every application, give yourself a score of 100, promote yourself to recruiter) and shows the database's answer.
 
