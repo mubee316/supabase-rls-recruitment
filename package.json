@@ -1,0 +1,30 @@
+{
+  "name": "supabase-rls-recruitment",
+  "version": "1.0.0",
+  "description": "Recruitment screening app showing Supabase Row Level Security: recruiters, candidates, private scores and feedback that unlocks only when sent.",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:offline": "node --test tests/rls.offline.test.mjs",
+    "test:live": "node --env-file=.env --test tests/rls.live.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "private": true,
+  "type": "module"
+}
