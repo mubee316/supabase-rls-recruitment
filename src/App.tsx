@@ -19,18 +19,21 @@ export default function App() {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  // Depend on the user ID, not the session object: the session object changes
+  // on every token refresh, and the profile doesn't need reloading for that.
+  const userId = session?.user.id;
   useEffect(() => {
-    if (!session) {
+    if (!userId) {
       setProfile(null);
       return;
     }
     supabase
       .from('profiles')
       .select('id, role, full_name')
-      .eq('id', session.user.id)
+      .eq('id', userId)
       .single()
       .then(({ data }) => setProfile(data as Profile | null));
-  }, [session]);
+  }, [userId]);
 
   if (!isConfigured) {
     return (
