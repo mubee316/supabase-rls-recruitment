@@ -10,7 +10,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:offline": "node --test tests/rls.offline.test.mjs",
-    "test:live": "node --env-file=.env --test tests/rls.live.test.mjs"
+    "test:live": "node --test tests/rls.live.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",

@@ -9,12 +9,30 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 
-const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key, TEST_PASSWORD: password, TEST_EMAIL: email } = process.env;
-if (!url || !key || !password || !email) {
-  throw new Error('Set VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, TEST_PASSWORD and TEST_EMAIL in .env');
+// Load .env ourselves so it works on every OS and editor. Windows tools often
+// save files as UTF-16 or with a BOM, which `node --env-file` can't read.
+function loadEnv(path) {
+  if (!existsSync(path)) throw new Error(`No .env file found at ${path}. Copy .env.example to .env first.`);
+  const buf = readFileSync(path);
+  const utf16 = buf[0] === 0xff && buf[1] === 0xfe;
+  const text = buf.toString(utf16 ? 'utf16le' : 'utf8').replace(/^﻿/, '');
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/i);
+    if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) {
+      process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+    }
+  }
 }
+loadEnv(new URL('../.env', import.meta.url));
+
+const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key, TEST_PASSWORD: password, TEST_EMAIL: email } = process.env;
+const missing = Object.entries({ VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key, TEST_PASSWORD: password, TEST_EMAIL: email })
+  .filter(([, v]) => !v)
+  .map(([k]) => k);
+if (missing.length) throw new Error(`Missing in .env: ${missing.join(', ')}`);
 
 const [local, domain] = email.split('@');
 const alias = (name) => `${local}+rls-${name}@${domain}`;
